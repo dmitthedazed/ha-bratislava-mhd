@@ -99,6 +99,7 @@ back to all.
 | `platforms` | all | Only these platforms, e.g. `[A, B]` |
 | `max` | `6` | How many departures to show |
 | `show_vehicle` | `true` | Vehicle model, low floor, air conditioning |
+| `show_info` | `true` | Service notices from DPB (detours, events) above the departures |
 | `title` | stop name | Your own title |
 | `entities` | all Bratislava MHD sensors | Pick platform sensors by hand |
 
