@@ -9,6 +9,7 @@
  * Tapping a platform chip in the header shows only that platform; tapping it again shows all.
  *   max: 6                      # departures per stop
  *   show_vehicle: true          # vehicle model, low floor, A/C
+ *   show_info: true             # service notices from DPB above the departures
  */
 
 // Line colours, badge shapes and vehicle icons follow Transi (https://github.com/magicsk/Transi, GPL-3.0),
@@ -74,7 +75,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 
 class BratislavaMhdCard extends HTMLElement {
   setConfig(config) {
-    this._config = { max: 6, show_vehicle: true, ...config };
+    this._config = { max: 6, show_vehicle: true, show_info: true, ...config };
     // Platform shown alone, by stop id; set by tapping its chip.
     this._only = new Map();
     if (!this.shadowRoot) {
@@ -235,7 +236,7 @@ class BratislavaMhdCard extends HTMLElement {
           }).join("") : s.platforms.map((p) => `<span class="plat chip">${esc(p)}</span>`).join("")}</div>
           <span class="conn ${s.connected ? "on" : "off"}" title="${s.connected ? "online" : this._t.offline}"></span>
         </div>
-        ${s.info.length ? `<div class="info">${s.info.map(esc).join("<br>")}</div>` : ""}
+        ${this._config.show_info && s.info.length ? `<div class="info">${s.info.map(esc).join("<br>")}</div>` : ""}
         <div class="rows">
           ${s.departures.length ? s.departures.map((d) => this._row(d)).join("") : `<div class="empty">${s.connected ? this._t.empty : this._t.offline}</div>`}
         </div>
@@ -368,6 +369,7 @@ class BratislavaMhdCardEditor extends HTMLElement {
         : []),
       { name: "max", selector: { number: { min: 1, max: 20, mode: "box" } } },
       { name: "show_vehicle", selector: { boolean: {} } },
+      { name: "show_info", selector: { boolean: {} } },
       { name: "title", selector: { text: {} } },
     ];
     const labels = {
@@ -375,6 +377,7 @@ class BratislavaMhdCardEditor extends HTMLElement {
       platforms: "Nástupištia / Platforms (empty = all)",
       max: "Max departures",
       show_vehicle: "Vehicle info",
+      show_info: "Oznamy DPB / Service notices",
       title: "Title",
     };
     if (!this._form) {
@@ -397,6 +400,7 @@ class BratislavaMhdCardEditor extends HTMLElement {
     this._form.schema = schema;
     this._form.data = {
       show_vehicle: true,
+      show_info: true,
       max: 6,
       ...this._config,
       stop: this._config.stop != null ? String(this._config.stop) : undefined,

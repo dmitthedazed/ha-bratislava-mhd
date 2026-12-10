@@ -99,6 +99,7 @@ vrátiš ku všetkým.
 | `platforms` | všetky | Len tieto nástupištia, napr. `[A, B]` |
 | `max` | `6` | Koľko odchodov ukázať |
 | `show_vehicle` | `true` | Typ vozidla, nízkopodlažnosť, klimatizácia |
+| `show_info` | `true` | Oznamy DPB (obchádzky, podujatia) nad odchodmi |
 | `title` | názov zastávky | Vlastný nadpis |
 | `entities` | všetky senzory Bratislava MHD | Senzory nástupíšť vybrané ručne |
 

@@ -10,5 +10,5 @@
   "issue_tracker": "https://github.com/dmitthedazed/ha-bratislava-mhd/issues",
   "loggers": ["socketio", "engineio"],
   "requirements": ["python-socketio[asyncio_client]>=5.10"],
-  "version": "0.3.0"
+  "version": "0.3.1"
 }
